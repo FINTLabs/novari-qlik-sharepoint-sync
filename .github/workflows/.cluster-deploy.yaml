@@ -22,11 +22,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Bake manifests with Kustomize
         id: bake
-        uses: azure/k8s-bake@v4
+        uses: azure/k8s-bake@v4.1.1
         with:
           renderEngine: "kustomize"
           kustomizationPath: "kustomize/overlays/${{ inputs.environment }}/${{ inputs.org }}"
