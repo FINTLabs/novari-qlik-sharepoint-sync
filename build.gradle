@@ -35,7 +35,7 @@ dependencies {
     implementation('com.azure:azure-identity:1.18.7') {
         exclude group: 'com.azure', module: 'azure-core-http-netty'
     }
-    implementation 'com.azure:azure-core-http-jdk-httpclient:1.2.0'
+    implementation 'com.azure:azure-core-http-jdk-httpclient:1.4.0'
     implementation 'com.google.guava:guava:33.8.0-jre'
 
     compileOnly 'org.projectlombok:lombok:1.18.48'
