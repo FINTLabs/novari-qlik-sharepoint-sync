@@ -31,7 +31,12 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-webclient'
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
 
-    implementation 'com.microsoft.graph:microsoft-graph:6.70.0'
+    implementation('com.microsoft.graph:microsoft-graph:6.70.0') {
+        // JJWT is used by the SDK's change-notification validator, which this app does not use.
+        exclude group: 'io.jsonwebtoken'
+    }
+    implementation platform('com.squareup.okhttp3:okhttp-bom:5.5.1')
+    implementation 'com.squareup.okhttp3:okhttp'
     implementation('com.azure:azure-identity:1.18.7') {
         exclude group: 'com.azure', module: 'azure-core-http-netty'
     }
@@ -47,9 +52,10 @@ dependencies {
     testImplementation 'org.json:json:20260814'
     testImplementation 'org.junit.jupiter:junit-jupiter:6.1.3'
     testImplementation 'org.mockito:mockito-junit-jupiter:5.24.0'
+    testRuntimeOnly 'org.objenesis:objenesis:3.6'
     testImplementation 'org.assertj:assertj-core:3.27.7'
 
-    testImplementation 'com.squareup.okhttp3:mockwebserver:5.5.0'
+    testImplementation 'com.squareup.okhttp3:mockwebserver'
 }
 
 tasks.named('test') {

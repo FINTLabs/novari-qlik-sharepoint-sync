@@ -6,9 +6,12 @@ import com.azure.identity.ClientSecretCredential;
 import tools.jackson.databind.ObjectMapper;
 import com.microsoft.graph.models.User;
 import com.microsoft.graph.serviceclient.GraphServiceClient;
+import com.microsoft.kiota.authentication.AnonymousAuthenticationProvider;
 import no.novari.qliktosharepoint.cache.EntraCache;
 import no.novari.qliktosharepoint.config.GraphProperties;
 import okhttp3.*;
+import okhttp3.mockwebserver.MockResponse;
+import okhttp3.mockwebserver.MockWebServer;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
@@ -22,6 +25,23 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 class GraphUserServiceTest {
+
+    @Test
+    void graphSdk_readsUsersWithoutJjwt() throws Exception {
+        try (MockWebServer server = new MockWebServer()) {
+            server.enqueue(new MockResponse()
+                    .setHeader("Content-Type", "application/json")
+                    .setBody("{\"value\":[{\"id\":\"guest-id\"}]}"));
+
+            GraphServiceClient graph = new GraphServiceClient(
+                    new AnonymousAuthenticationProvider(), new OkHttpClient());
+            graph.getRequestAdapter().setBaseUrl(server.url("/v1.0").toString());
+
+            assertThat(graph.users().get().getValue())
+                    .extracting(User::getId)
+                    .containsExactly("guest-id");
+        }
+    }
 
     @Test
     void inviteGuestUser_returnsInvitedUser_andCaches() throws Exception {
