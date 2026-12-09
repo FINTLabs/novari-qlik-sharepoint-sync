@@ -32,6 +32,8 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
 
     implementation 'com.microsoft.graph:microsoft-graph:6.70.0'
+    implementation platform('com.squareup.okhttp3:okhttp-bom:5.5.1')
+    implementation 'com.squareup.okhttp3:okhttp'
     implementation('com.azure:azure-identity:1.19.0') {
         exclude group: 'com.azure', module: 'azure-core-http-netty'
     }
