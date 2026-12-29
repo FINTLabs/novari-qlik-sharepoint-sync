@@ -49,7 +49,7 @@ jobs:
           cp -R -- "$SUBSTITUTED_MANIFESTS/." "$destination/"
           echo "manifests=$destination" >> "$GITHUB_OUTPUT"
 
-      - uses: azure/login@v3.1.0
+      - uses: azure/login@v3.1.1
         with:
           creds: "${{ secrets[format('AKS_{0}_FINT_GITHUB', inputs.environment)] }}"
 
